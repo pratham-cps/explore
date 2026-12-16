@@ -1,23 +1,7 @@
 export const colors = {
-  background: '#080D0A',
-  backgroundSoft: '#0D1511',
-  surface: '#15201A',
-  surfaceRaised: '#1C2922',
-  surfaceLight: '#26352C',
-  text: '#F5F7F5',
-  muted: '#A5B0A9',
-  subtle: '#718078',
-  green: '#1ED760',
-  greenDark: '#0D3B21',
-  line: '#26332B',
-  white: '#FFFFFF',
+  background:'#090909', base:'#121212', surface:'#181818', surfaceElevated:'#242424',
+  surfaceHover:'#2A2A2A', text:'#FFFFFF', muted:'#B3B3B3', subtle:'#7B7B7B',
+  green:'#1ED760', greenBright:'#35E879', line:'#303030', black:'#000000'
 };
-
-export const spacing = {
-  xs: 6,
-  sm: 10,
-  md: 16,
-  lg: 22,
-  xl: 30,
-  xxl: 40,
-};
+export const type = { display:34, title:25, heading:20, body:14, small:12, micro:10 };
+export const radius = { sm:6, md:10, lg:16, pill:99 };

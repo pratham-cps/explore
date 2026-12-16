@@ -1,73 +1,95 @@
-# Sonora — GDG Wing Weekly Challenge, Week 5
+# Spotify UI Recreation — GDG Wing Weekly Challenge, Week 5
 
-A Spotify-inspired music app UI prototype built with **React Native + Expo**. Sonora recreates the familiar dark music-player experience with a fresh visual identity, original abstract cover artwork, sample music data, and four connected screens.
+A polished Spotify-inspired music app interface built with **React Native + Expo**. It recreates the visual language and interaction patterns of a modern music streaming app across Home, Search, Your Library and Now Playing.
 
-> This is an independent UI challenge project and is not affiliated with Spotify. The app is a front-end prototype: sample tracks and playlists are local demo data, and playback controls demonstrate the interface state rather than streaming real audio.
+> Independent student UI recreation for the GDG challenge. Not affiliated with Spotify. This prototype uses local demo content and does not stream licensed audio or connect to a music-service backend.
 
-## Screens
+## Screens and interactions
 
-- **Home** — greeting header, content filters, editorial hero, quick playlist tiles, recently played albums, and a discovery section.
-- **Search** — search field, browse categories, filter chips, live local search across track titles/artists/albums, and an empty state.
-- **Your Library** — playlist/artist/album filters, library search, sorting affordance, and selectable collection rows.
-- **Now Playing** — large cover art, track metadata, like toggle, progress control, previous/play/next controls, shuffle/repeat affordances, and queue/device actions.
+### Home
+- Responsive editorial hero with a featured mix and play action.
+- Quick-access playlist grid, horizontal playlist cards and a heavy-rotation section.
+- Mood discovery cards and time-aware greeting.
+- Persistent mini-player with simulated playback progress.
 
-## Interaction details
+### Search
+- Dedicated search field with a clear action.
+- Browse categories with distinct colour treatments.
+- Live local search across track names, artists and albums.
+- Search result rows and an informative empty state.
 
-- Tap any track or playlist tile to open Now Playing.
-- Use the mini-player to return to the full player or pause/resume playback.
-- Previous and next controls move through the sample track list.
-- Search filters the local demo catalogue as you type.
-- Library filters switch between playlists, artists, and albums.
-- Like state is maintained while the app is open.
+### Your Library
+- Playlist, artist and album filters.
+- Search within the selected collection.
+- Liked Songs collection summary.
+- Create Playlist action that adds a local demo playlist.
+- Sort control and responsive list layout.
+
+### Now Playing
+- Responsive full-screen player layout.
+- Procedural cover artwork created with native React Native views.
+- Play/pause, next/previous, like and seek controls.
+- Simulated playback clock, shuffle/repeat states and volume control.
+- Queue preview and listening-moment panel.
+
+## Responsive layout
+- **Phones:** compact header, stacked content, persistent mini-player and bottom navigation.
+- **Large screens:** desktop sidebar, wider content canvas, expanded Now Playing layout and persistent player dock.
+- Flexible content widths, wrapping grids and horizontal carousels adapt to different breakpoints.
 
 ## Tech stack
-
-- React Native 0.88
-- Expo SDK 58
-- React 19
-- `@expo/vector-icons` for interface icons
-- No backend or external music service is required to run the UI prototype.
+- Expo SDK 59
+- React Native 0.89
+- React 19.3
+- React Native Web
+- `@expo/vector-icons`
 
 ## Run locally
-
-**Requirements:** Node.js 22.13 or newer and npm.
+**Requirements:** Node.js 22.13+.
 
 ```bash
 npm install
 npx expo start
 ```
 
-Then open the project in Expo Go, an Android emulator, or an iOS simulator. For the browser preview:
+Open in Expo Go, an Android emulator or an iOS simulator. For a browser preview, run:
 
 ```bash
 npx expo start --web
 ```
 
+Validate the Expo configuration and dependency alignment with:
+
+```bash
+npx expo-doctor
+```
+
 ## Project structure
 
 ```text
-sonora-music-app/
+.
 ├── App.js
 ├── app.json
 ├── package.json
-├── src/
-│   ├── components/
-│   │   ├── Artwork.js
-│   │   ├── BottomBar.js
-│   │   ├── Chip.js
-│   │   ├── SectionHeader.js
-│   │   └── TrackRow.js
-│   ├── data/
-│   │   └── music.js
-│   ├── screens/
-│   │   ├── HomeScreen.js
-│   │   ├── LibraryScreen.js
-│   │   ├── NowPlayingScreen.js
-│   │   └── SearchScreen.js
-│   └── theme.js
-└── README.md
+└── src
+    ├── components
+    │   ├── Artwork.js
+    │   ├── BottomBar.js
+    │   ├── Chip.js
+    │   ├── SectionHeader.js
+    │   ├── Sidebar.js
+    │   └── TrackRow.js
+    ├── data
+    │   └── music.js
+    ├── screens
+    │   ├── HomeScreen.js
+    │   ├── LibraryScreen.js
+    │   ├── NowPlayingScreen.js
+    │   └── SearchScreen.js
+    └── theme.js
 ```
 
-## Design notes
-
-The design uses a near-black canvas, layered charcoal surfaces, vivid green playback accents, compact typography, rounded artwork, and a persistent mini-player. Layouts use flexible widths and responsive column counts so the screens adapt to narrow phones and wider displays. The album and playlist covers are original geometric compositions rendered from native views, so there are no third-party image assets to fetch.
+## Implementation notes
+- Cover artwork is drawn from native React Native views; no remote artwork request is required.
+- Track, playlist and artist data are local sample records.
+- Playback is simulated in the interface. Real audio streaming, authentication, remote search, persistence and backend APIs are outside this UI-first challenge scope.
