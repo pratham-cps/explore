@@ -1,26 +1,14 @@
 {
   "expo": {
-    "name": "Sonora",
-    "slug": "sonora-music-app",
-    "version": "1.0.0",
+    "name": "Spotify UI Recreation",
+    "slug": "spotify-ui-recreation",
+    "version": "2.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "splash": {
-      "backgroundColor": "#080D0A"
-    },
+    "splash": { "backgroundColor": "#090909" },
     "assetBundlePatterns": ["**/*"],
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.pratham.sonora"
-    },
-    "android": {
-      "package": "com.pratham.sonora",
-      "adaptiveIcon": {
-        "backgroundColor": "#080D0A"
-      }
-    },
-    "web": {
-      "bundler": "metro"
-    }
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.pratham.spotifyuirecreation" },
+    "android": { "package": "com.pratham.spotifyuirecreation" },
+    "web": { "bundler": "metro" }
   }
 }
