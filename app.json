@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Sonora",
+    "slug": "sonora-music-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#080D0A"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pratham.sonora"
+    },
+    "android": {
+      "package": "com.pratham.sonora",
+      "adaptiveIcon": {
+        "backgroundColor": "#080D0A"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
