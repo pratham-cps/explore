@@ -16,7 +16,14 @@ export default function NowPlayingScreen({ track, isPlaying, setIsPlaying, onNex
   const { width, height } = useWindowDimensions();
   const artworkSize = Math.min(340, width - 68, height * 0.42);
   const [progress, setProgress] = React.useState(34);
+  const [progressWidth, setProgressWidth] = React.useState(0);
   React.useEffect(() => setProgress(0), [track?.id]);
+
+  const seekToPosition = (event) => {
+    if (!progressWidth) return;
+    const location = event.nativeEvent.locationX;
+    setProgress(Math.max(0, Math.min(100, (location / progressWidth) * 100)));
+  };
 
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -41,21 +48,22 @@ export default function NowPlayingScreen({ track, isPlaying, setIsPlaying, onNex
         <RoundButton name={isLiked ? 'heart' : 'heart-outline'} onPress={onToggleLike} color={isLiked ? colors.green : colors.muted} size={25} />
       </View>
 
-      <Pressable accessibilityRole="adjustable" accessibilityLabel="Track progress" onPress={(event) => {
-        const location = event?.nativeEvent?.locationX;
-        const widthOfTrack = event?.nativeEvent?.targetWidth || 1;
-        if (typeof location === 'number') setProgress(Math.max(0, Math.min(100, (location / widthOfTrack) * 100)));
-        else setProgress((value) => (value >= 90 ? 8 : value + 12));
-      }} style={styles.progressArea}>
-        <View style={styles.progressTrack}>
-          <View style={[styles.progressFill, { width: `${progress}%` }]} />
-          <View style={[styles.progressDot, { left: `${progress}%` }]} />
-        </View>
+      <View style={styles.progressArea}>
+        <Pressable
+          accessibilityRole="adjustable"
+          accessibilityLabel="Track progress"
+          onPress={seekToPosition}
+          onLayout={(event) => setProgressWidth(event.nativeEvent.layout.width)}
+          style={styles.progressTrack}
+        >
+          <View pointerEvents="none" style={[styles.progressFill, { width: `${progress}%` }]} />
+          <View pointerEvents="none" style={[styles.progressDot, { left: `${progress}%` }]} />
+        </Pressable>
         <View style={styles.timeRow}>
           <Text style={styles.time}>1:18</Text>
           <Text style={styles.time}>{track?.duration || '3:42'}</Text>
         </View>
-      </Pressable>
+      </View>
 
       <View style={styles.controls}>
         <RoundButton name="shuffle" size={21} color={colors.green} onPress={() => {}} />
